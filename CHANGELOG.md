@@ -9,3 +9,4 @@ Development history organized by phase.
 - **Phase 06**: Hidden heat sources revealed by aiming and scanning with progress arcs and score rewards.
 - **Phase 07**: Rhythmic beat indicator with timing windows (PERFECT / GOOD / OFF-BEAT), combo, and accuracy feedback.
 - **Phase 08**: Level 1 (Filament Basics) with one target lane, three hidden heat sources, and 72 BPM rhythm.
+- **Phase 09**: Level 1 scanning challenges, detection progress, score rewards, and completion conditions.

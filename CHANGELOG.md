@@ -8,3 +8,4 @@ Development history organized by phase.
 - **Phase 05**: HUD showing level, score, timer, detected heat sources, sensor energy, and scanning status.
 - **Phase 06**: Hidden heat sources revealed by aiming and scanning with progress arcs and score rewards.
 - **Phase 07**: Rhythmic beat indicator with timing windows (PERFECT / GOOD / OFF-BEAT), combo, and accuracy feedback.
+- **Phase 08**: Level 1 (Filament Basics) with one target lane, three hidden heat sources, and 72 BPM rhythm.

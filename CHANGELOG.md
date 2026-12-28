@@ -18,3 +18,4 @@ Development history organized by phase.
 - **Phase 15**: Level 3 (EMP Overload) with intense red-orange reactor backdrop and electric-blue accents.
 - **Phase 16**: Periodic EMP pulses locking the most recently used lane with countdown HUD and auto-unlock.
 - **Phase 17**: Moving heat targets across three scanning lanes with faster 112 BPM rhythm.
+- **Phase 18**: Combined EMP interference, overheating anodes, moving obstacles, and tighter sensor energy.

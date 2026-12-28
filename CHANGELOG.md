@@ -21,3 +21,4 @@ Development history organized by phase.
 - **Phase 18**: Combined EMP interference, overheating anodes, moving obstacles, and tighter sensor energy.
 - **Phase 19**: Giant glowing tungsten reactor core challenge with extended scan duration and high score reward.
 - **Phase 20**: Procedural Web Audio engine with ambient hum, scan beam, beat tick, detect, EMP, alarm, and victory/defeat audio.
+- **Phase 21**: Particle bursts, explosions, sparks, screen shake, floating score labels, and smooth overlay transitions.

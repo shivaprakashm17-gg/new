@@ -14,3 +14,4 @@ Development history organized by phase.
 - **Phase 11**: Level 2 (Dual Heat Chambers) with distinct teal/amber laboratory theme and two scanning lanes.
 - **Phase 12**: Independent dual-lane switching via W/S, Up/Down, or 1/2 keys with faster 94 BPM rhythm.
 - **Phase 13**: Moving overheating glass anode hazards with temperature glow and beam-collision failure.
+- **Phase 14**: Level 2 victory/defeat flow, high-score rewards, restart, and Level 3 unlock.

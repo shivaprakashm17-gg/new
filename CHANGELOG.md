@@ -17,3 +17,4 @@ Development history organized by phase.
 - **Phase 14**: Level 2 victory/defeat flow, high-score rewards, restart, and Level 3 unlock.
 - **Phase 15**: Level 3 (EMP Overload) with intense red-orange reactor backdrop and electric-blue accents.
 - **Phase 16**: Periodic EMP pulses locking the most recently used lane with countdown HUD and auto-unlock.
+- **Phase 17**: Moving heat targets across three scanning lanes with faster 112 BPM rhythm.

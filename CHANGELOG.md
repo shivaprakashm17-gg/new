@@ -7,3 +7,4 @@ Development history organized by phase.
 - **Phase 04**: Glowing tungsten bolometer sensor with mouse aiming, keyboard controls, and scanning beam.
 - **Phase 05**: HUD showing level, score, timer, detected heat sources, sensor energy, and scanning status.
 - **Phase 06**: Hidden heat sources revealed by aiming and scanning with progress arcs and score rewards.
+- **Phase 07**: Rhythmic beat indicator with timing windows (PERFECT / GOOD / OFF-BEAT), combo, and accuracy feedback.

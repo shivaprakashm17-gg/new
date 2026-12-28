@@ -11,3 +11,4 @@ Development history organized by phase.
 - **Phase 08**: Level 1 (Filament Basics) with one target lane, three hidden heat sources, and 72 BPM rhythm.
 - **Phase 09**: Level 1 scanning challenges, detection progress, score rewards, and completion conditions.
 - **Phase 10**: Level 1 victory summary screen, replay button, and Level 2 unlock progression.
+- **Phase 11**: Level 2 (Dual Heat Chambers) with distinct teal/amber laboratory theme and two scanning lanes.

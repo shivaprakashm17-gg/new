@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Filament Bolometer</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <canvas id="gameCanvas" aria-label="Filament Bolometer Game Canvas"></canvas>
+
+    <!-- Main Menu Overlay -->
+    <div id="mainMenu" class="overlay visible">
+      <div class="menu-panel">
+        <div class="brand-badge">VACUUM LAB // MODEL FB-09</div>
+        <h1 class="game-title">FILAMENT <span>BOLOMETER</span></h1>
+        <p class="game-subtitle">Precision thermal detection inside high-voltage tungsten chambers</p>
+
+        <div class="menu-actions">
+          <button id="btnPlay" class="btn btn-primary">Play</button>
+          <button id="btnLevelSelect" class="btn">Level Selection</button>
+          <button id="btnInstructions" class="btn">Instructions</button>
+          <button id="btnCredits" class="btn">Credits</button>
+        </div>
+
+        <div class="sound-bar">
+          <button id="btnSoundToggle" class="btn btn-small">Sound: ON</button>
+          <label class="volume-control" for="volumeSlider">
+            <span>Volume</span>
+            <input id="volumeSlider" type="range" min="0" max="1" step="0.05" value="0.6" />
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <!-- Level Selection Overlay -->
+    <div id="levelSelectMenu" class="overlay">
+      <div class="menu-panel wide">
+        <h2>Select Chamber</h2>
+        <div id="levelCards" class="level-grid"></div>
+        <div class="menu-footer">
+          <button id="btnBackFromLevels" class="btn">Back</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Instructions Overlay -->
+    <div id="instructionsMenu" class="overlay">
+      <div class="menu-panel wide">
+        <h2>Field Manual</h2>
+        <div class="instructions-grid">
+          <div class="info-card">
+            <h3>Controls</h3>
+            <ul>
+              <li><strong>Mouse Move:</strong> Aim bolometer beam</li>
+              <li><strong>Hold Left Click / Space:</strong> Scan &amp; detect heat</li>
+              <li><strong>A / D or ← / →:</strong> Move sensor / aim</li>
+              <li><strong>W / S or ↑ / ↓:</strong> Switch active lane</li>
+              <li><strong>1 / 2 / 3:</strong> Quick lane switch (Level 2 &amp; 3)</li>
+              <li><strong>P / Esc:</strong> Pause game &nbsp;|&nbsp; <strong>R:</strong> Restart</li>
+            </ul>
+          </div>
+          <div class="info-card">
+            <h3>Objectives</h3>
+            <ul>
+              <li>Locate and fully scan all hidden <strong>heat sources</strong>.</li>
+              <li>Trigger scans on the <strong>rhythm beat</strong> for bonus accuracy &amp; energy.</li>
+              <li>Avoid <strong>overheating glass anodes</strong> and moving hazards.</li>
+              <li>In Level 3, watch for <strong>EMP pulses</strong> locking your last used switch!</li>
+            </ul>
+          </div>
+        </div>
+        <div class="menu-footer">
+          <button id="btnBackFromInstructions" class="btn">Back</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Credits Overlay -->
+    <div id="creditsMenu" class="overlay">
+      <div class="menu-panel">
+        <h2>Credits</h2>
+        <p class="credits-text">
+          <strong>Filament Bolometer</strong><br />
+          Designed &amp; built with HTML5 Canvas, CSS3, and Web Audio API.<br /><br />
+          Concept &amp; Engineering: Vacuum Lab Interactive<br />
+          Audio Synthesis: Procedural Web Audio Engine<br />
+          Visuals: Real-time Tungsten &amp; Plasma Shaders
+        </p>
+        <div class="menu-footer">
+          <button id="btnBackFromCredits" class="btn">Back</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Game HUD -->
+    <div id="hud" class="hud hidden">
+      <div class="hud-group hud-left">
+        <div class="hud-stat">
+          <span class="hud-label">LEVEL</span>
+          <span id="hudLevel" class="hud-value">1</span>
+        </div>
+        <div class="hud-stat">
+          <span class="hud-label">SCORE</span>
+          <span id="hudScore" class="hud-value">0</span>
+        </div>
+        <div class="hud-stat">
+          <span class="hud-label">TIME</span>
+          <span id="hudTime" class="hud-value">00:00</span>
+        </div>
+      </div>
+
+      <div class="hud-group hud-center">
+        <div class="hud-stat compact">
+          <span class="hud-label">HEAT SOURCES</span>
+          <span id="hudTargets" class="hud-value accent">0 / 3</span>
+        </div>
+        <div class="energy-wrap">
+          <span class="hud-label">SENSOR ENERGY</span>
+          <div class="energy-bar">
+            <div id="hudEnergyFill" class="energy-fill"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hud-group hud-right">
+        <div class="hud-stat">
+          <span class="hud-label">STATUS</span>
+          <span id="hudStatus" class="hud-value status-idle">IDLE</span>
+        </div>
+        <div class="hud-buttons">
+          <button id="btnHudSound" class="icon-btn" title="Toggle Sound">🔊</button>
+          <button id="btnHudPause" class="icon-btn" title="Pause">❚❚</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Pause Overlay -->
+    <div id="pauseMenu" class="overlay">
+      <div class="menu-panel">
+        <h2>Paused</h2>
+        <div class="menu-actions">
+          <button id="btnResume" class="btn btn-primary">Resume</button>
+          <button id="btnPauseRestart" class="btn">Restart Level</button>
+          <button id="btnPauseMenu" class="btn">Main Menu</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Victory Overlay -->
+    <div id="victoryMenu" class="overlay">
+      <div class="menu-panel">
+        <div class="brand-badge success">CHAMBER STABILIZED</div>
+        <h2 id="victoryTitle">Level Complete!</h2>
+        <div class="summary-grid">
+          <div class="summary-item"><span>Score</span><strong id="vicScore">0</strong></div>
+          <div class="summary-item"><span>Time</span><strong id="vicTime">00:00</strong></div>
+          <div class="summary-item"><span>Accuracy</span><strong id="vicAccuracy">100%</strong></div>
+          <div class="summary-item"><span>Best</span><strong id="vicBest">0</strong></div>
+        </div>
+        <p id="vicUnlock" class="unlock-note"></p>
+        <div class="menu-actions">
+          <button id="btnNextLevel" class="btn btn-primary">Next Level</button>
+          <button id="btnVicRestart" class="btn">Replay</button>
+          <button id="btnVicMenu" class="btn">Main Menu</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Defeat Overlay -->
+    <div id="defeatMenu" class="overlay">
+      <div class="menu-panel">
+        <div class="brand-badge danger">CRITICAL FAILURE</div>
+        <h2 id="defeatTitle">Chamber Overheated</h2>
+        <p id="defeatReason" class="game-subtitle">A hazardous anode breached your sensor.</p>
+        <div class="summary-grid">
+          <div class="summary-item"><span>Score</span><strong id="defScore">0</strong></div>
+          <div class="summary-item"><span>Detected</span><strong id="defTargets">0 / 0</strong></div>
+        </div>
+        <div class="menu-actions">
+          <button id="btnDefRestart" class="btn btn-primary">Retry Level</button>
+          <button id="btnDefMenu" class="btn">Main Menu</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/constants.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/particles.js"></script>
+  <script src="js/environment.js"></script>
+  <script src="js/rhythm.js"></script>
+  <script src="js/sensor.js"></script>
+  <script src="js/entities.js"></script>
+  <script src="js/levels.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>

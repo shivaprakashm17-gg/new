@@ -12,3 +12,4 @@ Development history organized by phase.
 - **Phase 09**: Level 1 scanning challenges, detection progress, score rewards, and completion conditions.
 - **Phase 10**: Level 1 victory summary screen, replay button, and Level 2 unlock progression.
 - **Phase 11**: Level 2 (Dual Heat Chambers) with distinct teal/amber laboratory theme and two scanning lanes.
+- **Phase 12**: Independent dual-lane switching via W/S, Up/Down, or 1/2 keys with faster 94 BPM rhythm.
